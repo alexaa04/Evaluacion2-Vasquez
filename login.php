@@ -114,7 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         input:focus {
             outline: none;
             background: rgba(255, 255, 255, 0.25);
-            box-shadow: 0 0 0 2px #00c6ff;
+            box-shadow: 0 0 0 2pxrgb(28, 102, 122);
         }
 
         button {
@@ -122,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             padding: 14px;
             border: none;
             border-radius: 12px;
-            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            background: linear-gradient(135deg, #00c6ff,rgb(24, 74, 136));
             color: white;
             font-size: 16px;
             font-weight: 600;
@@ -156,7 +156,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         .info strong {
-            color: #00c6ff;
+            color:rgba(48, 12, 145, 0.43);
         }
 
         @keyframes fadeIn {
