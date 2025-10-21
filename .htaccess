@@ -1,0 +1,39 @@
+RewriteEngine On
+
+# Allow direct access to api/uploads directory
+RewriteRule ^api/uploads/(.*)$ api/uploads/$1 [L]
+
+# Redirigir todas las requests de API
+RewriteRule ^api/(.*)$ api/$1 [L,QSA]
+
+# Proteger archivos de configuración
+<Files ~ "^(config|classes)/">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow images and media files with proper MIME types
+<FilesMatch "\.(jpg|jpeg)$">
+    Header set Content-Type "image/jpeg"
+</FilesMatch>
+
+<FilesMatch "\.png$">
+    Header set Content-Type "image/png"
+</FilesMatch>
+
+<FilesMatch "\.gif$">
+    Header set Content-Type "image/gif"
+</FilesMatch>
+
+<FilesMatch "\.webp$">
+    Header set Content-Type "image/webp"
+</FilesMatch>
+
+<FilesMatch "\.(mp4|webm|ogg)$">
+    Header set Content-Type "video/mp4"
+</FilesMatch>
+
+# Configurar headers de seguridad
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
