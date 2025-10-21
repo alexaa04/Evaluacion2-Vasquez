@@ -88,217 +88,214 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cálculo de Figuras</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .navbar {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-        .navbar a:hover {
-            background: white;
-            color: #667eea;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .header {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .header h1 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-        .cards-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .card h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 500;
-        }
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        button:hover {
-            transform: translateY(-2px);
-        }
-        .result {
-            background: #e8f5e9;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #4caf50;
-            margin-top: 20px;
-        }
-        .result h3 {
-            color: #2e7d32;
-            margin-bottom: 15px;
-        }
-        .result-item {
-            padding: 8px 0;
-            color: #333;
-        }
-        .result-item.highlight {
-            font-size: 18px;
-            color: #1b5e20;
-            font-weight: 600;
-        }
-        .formula {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 2px solid #c8e6c9;
-            color: #666;
-            text-align: center;
-        }
-        .error {
-            background: #ffebee;
-            color: #c62828;
-            padding: 15px;
-            border-radius: 5px;
-            border-left: 4px solid #c62828;
-            margin-bottom: 20px;
-        }
-        .icon {
-            font-size: 24px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cálculo de Figuras</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top left, #1a1a2e, #16213e);
+        color: #eee;
+        min-height: 100vh;
+        padding: 20px;
+    }
+    .navbar {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+        padding: 15px 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .navbar span {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #00d4ff;
+    }
+    .navbar a {
+        color: #fff;
+        text-decoration: none;
+        background: rgba(0,212,255,0.2);
+        padding: 8px 18px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    .navbar a:hover {
+        background: #00d4ff;
+        color: #111;
+    }
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+    .header {
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        padding: 35px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .header h1 {
+        color: #00d4ff;
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+    }
+    .header p {
+        color: #ccc;
+        font-size: 0.95rem;
+    }
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background: rgba(255,255,255,0.06);
+        backdrop-filter: blur(8px);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h2 {
+        color: #00d4ff;
+        margin-bottom: 20px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    label {
+        display: block;
+        margin-bottom: 8px;
+        color: #ccc;
+        font-weight: 500;
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        background: rgba(255,255,255,0.1);
+        color: #eee;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+    }
+    input:focus {
+        outline: none;
+        background: rgba(255,255,255,0.15);
+        border: 1px solid #00d4ff;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #00d4ff, #0078ff);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,212,255,0.3);
+    }
+    .error {
+        background: rgba(255,0,0,0.15);
+        color: #ff7b7b;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        border-left: 4px solid #ff4d4d;
+    }
+    .result {
+        background: rgba(0,255,136,0.1);
+        border-left: 4px solid #00ff88;
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 25px;
+    }
+    .result h3 {
+        color: #00ff88;
+        margin-bottom: 15px;
+    }
+    .result-item {
+        margin-bottom: 8px;
+    }
+    .result-item.highlight {
+        color: #00e676;
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+    .formula {
+        text-align: center;
+        color: #aaa;
+        font-size: 0.85rem;
+        margin-top: 15px;
+    }
+</style>
 </head>
 <body>
-    <div class="navbar">
-        <span style="color: white; font-weight: 600;">📐 Cálculo de Figuras Geométricas</span>
-        <a href="dashboard.php">← Volver al Dashboard</a>
+<div class="navbar">
+    <span>📐 Cálculo de Figuras Geométricas</span>
+    <a href="dashboard.php">← Volver</a>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>Calculadora de Área y Volumen</h1>
+        <p>Introduce las medidas de tus figuras para obtener los resultados.</p>
     </div>
 
-    <div class="container">
-        <div class="header">
-            <h1>Calculadora de Área y Volumen</h1>
-            <p>Ingresa las medidas de las figuras geométricas</p>
+    <?php if ($error): ?>
+        <div class="error"><?php echo htmlspecialchars($error); ?></div>
+    <?php endif; ?>
+
+    <div class="cards-container">
+        <div class="card">
+            <h2>🛢️ Cilindro</h2>
+            <form method="POST">
+                <input type="hidden" name="figura" value="cilindro">
+                <label for="radio">Radio (r):</label>
+                <input type="number" step="0.01" id="radio" name="radio" placeholder="Ej: 5" required>
+
+                <label for="altura">Altura (h):</label>
+                <input type="number" step="0.01" id="altura" name="altura" placeholder="Ej: 10" required>
+
+                <button type="submit">Calcular Cilindro</button>
+            </form>
         </div>
 
-        <?php if ($error): ?>
-            <div class="error"><?php echo htmlspecialchars($error); ?></div>
-        <?php endif; ?>
+        <div class="card">
+            <h2>▭ Rectángulo</h2>
+            <form method="POST">
+                <input type="hidden" name="figura" value="rectangulo">
+                <label for="base">Base (b):</label>
+                <input type="number" step="0.01" id="base" name="base" placeholder="Ej: 8" required>
 
-        <div class="cards-container">
-            <!-- Cilindro -->
-            <div class="card">
-                <h2><span class="icon">🛢️</span> Cilindro</h2>
-                <form method="POST">
-                    <input type="hidden" name="figura" value="cilindro">
-                    
-                    <div class="form-group">
-                        <label for="radio">Radio (r):</label>
-                        <input type="number" step="0.01" id="radio" name="radio" placeholder="Ej: 5" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="altura">Altura (h):</label>
-                        <input type="number" step="0.01" id="altura" name="altura" placeholder="Ej: 10" required>
-                    </div>
-                    
-                    <button type="submit">Calcular Cilindro</button>
-                </form>
-            </div>
+                <label for="altura_rect">Altura (h):</label>
+                <input type="number" step="0.01" id="altura_rect" name="altura_rect" placeholder="Ej: 6" required>
 
-            <!-- Rectángulo -->
-            <div class="card">
-                <h2><span class="icon">▭</span> Rectángulo</h2>
-                <form method="POST">
-                    <input type="hidden" name="figura" value="rectangulo">
-                    
-                    <div class="form-group">
-                        <label for="base">Base (b):</label>
-                        <input type="number" step="0.01" id="base" name="base" placeholder="Ej: 8" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="altura_rect">Altura (h):</label>
-                        <input type="number" step="0.01" id="altura_rect" name="altura_rect" placeholder="Ej: 6" required>
-                    </div>
-                    
-                    <button type="submit">Calcular Rectángulo</button>
-                </form>
-            </div>
+                <button type="submit">Calcular Rectángulo</button>
+            </form>
         </div>
-
-        <?php if ($resultado): ?>
-            <div class="card result">
-                <?php echo $resultado; ?>
-            </div>
-        <?php endif; ?>
     </div>
+
+    <?php if ($resultado): ?>
+        <div class="result">
+            <?php echo $resultado; ?>
+        </div>
+    <?php endif; ?>
+</div>
 </body>
 </html>
