@@ -212,12 +212,6 @@ if (!isset($_SESSION['usuario'])) {
                 <a href="triangulos.php">Ir al Ejercicio</a>
             </div>
 
-            <div class="card">
-                <div class="icon">👤</div>
-                <h3>Mi Perfil</h3>
-                <p>Información personal y configuración de cuenta.</p>
-                <a href="#">Próximamente</a>
-            </div>
         </div>
     </div>
 </body>
