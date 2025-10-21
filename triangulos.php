@@ -26,28 +26,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $lado2 = floatval($lado2);
         $lado3 = floatval($lado3);
         
-        // Verificar desigualdad triangular
         if (($lado1 + $lado2 <= $lado3) || ($lado1 + $lado3 <= $lado2) || ($lado2 + $lado3 <= $lado1)) {
-            $error = 'Los lados ingresados no forman un triángulo válido. La suma de dos lados debe ser mayor al tercer lado.';
+            $error = 'Los lados ingresados no forman un triángulo válido.';
         } else {
-            // Clasificar el triángulo
             if ($lado1 == $lado2 && $lado2 == $lado3) {
                 $tipo = 'Equilátero';
                 $descripcion = 'Los tres lados son iguales';
-                $color = '#4caf50';
-                $icon = '△';
+                $color = '#10B981';
+                $icon = '▲';
             } elseif ($lado1 == $lado2 || $lado2 == $lado3 || $lado1 == $lado3) {
                 $tipo = 'Isósceles';
                 $descripcion = 'Dos lados son iguales';
-                $color = '#2196f3';
+                $color = '#3B82F6';
                 $icon = '△';
             } else {
                 $tipo = 'Escaleno';
                 $descripcion = 'Los tres lados son distintos';
-                $color = '#ff9800';
-                $icon = '△';
+                $color = '#F59E0B';
+                $icon = '▵';
             }
-            
             $resultado = true;
         }
     }
@@ -60,262 +57,242 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clasificación de Triángulos</title>
     <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #6366F1, #8B5CF6);
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --border-glass: rgba(255, 255, 255, 0.25);
+        }
         * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+            margin: 0; padding: 0; box-sizing: border-box;
         }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
             min-height: 100vh;
-            padding: 20px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
         }
         .navbar {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            padding: 15px 20px;
-            border-radius: 10px;
-            margin-bottom: 30px;
+            width: 100%;
+            max-width: 900px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .navbar span {
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .navbar a {
-            color: white;
+            background: white;
+            color: #6366F1;
             text-decoration: none;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 5px;
-            transition: all 0.3s;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
         }
         .navbar a:hover {
-            background: white;
-            color: #667eea;
+            background: #E0E7FF;
         }
         .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        .header {
-            background: white;
-            padding: 30px;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .header h1 {
-            color: #333;
-            margin-bottom: 10px;
-        }
-        .card {
-            background: white;
+            width: 100%;
+            max-width: 700px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
             padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: fadeIn 0.7s ease;
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        p {
+            text-align: center;
+            opacity: 0.9;
+            margin-bottom: 30px;
         }
         .form-group {
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
         label {
             display: block;
             margin-bottom: 8px;
-            color: #555;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 15px;
         }
         input {
             width: 100%;
-            padding: 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 18px;
-            transition: all 0.3s;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
         }
         input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+            box-shadow: 0 0 0 3px rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.9);
+            color: #333;
         }
         button {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: white;
+            color: #6366F1;
+            font-weight: 700;
             border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: 600;
+            border-radius: 12px;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: all 0.3s;
+            font-size: 17px;
         }
         button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+            background: #E0E7FF;
+            transform: scale(1.03);
         }
         .error {
-            background: #ffebee;
-            color: #c62828;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 5px solid #c62828;
-            margin-bottom: 25px;
+            background: rgba(255, 99, 71, 0.2);
+            color: #FFD1D1;
+            border-left: 4px solid #EF4444;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
             font-weight: 500;
         }
         .result {
             margin-top: 30px;
-            padding: 30px;
-            border-radius: 10px;
             text-align: center;
-            animation: slideIn 0.5s ease;
-        }
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
         }
         .triangle-icon {
-            font-size: 120px;
-            margin-bottom: 20px;
-            display: block;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-size: 90px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
         .triangle-type {
-            font-size: 36px;
+            font-size: 32px;
             font-weight: 700;
-            margin-bottom: 15px;
+            margin: 10px 0;
         }
         .triangle-description {
             font-size: 18px;
-            margin-bottom: 25px;
             opacity: 0.9;
         }
         .measurements {
-            background: rgba(255,255,255,0.3);
-            padding: 20px;
-            border-radius: 8px;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
+            display: flex;
+            justify-content: space-around;
             margin-top: 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 15px;
         }
         .measurement-item {
             text-align: center;
         }
-        .measurement-label {
-            font-size: 14px;
-            opacity: 0.8;
-            margin-bottom: 5px;
-        }
         .measurement-value {
-            font-size: 24px;
-            font-weight: 700;
+            font-size: 20px;
+            font-weight: 600;
         }
         .info-box {
-            background: #e3f2fd;
+            margin-top: 35px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
             padding: 20px;
-            border-radius: 8px;
-            margin-top: 30px;
-            border-left: 4px solid #2196f3;
         }
         .info-box h3 {
-            color: #1565c0;
             margin-bottom: 10px;
-        }
-        .info-box ul {
-            list-style: none;
-            padding-left: 0;
+            font-size: 18px;
+            color: #C7D2FE;
         }
         .info-box li {
-            padding: 8px 0;
-            color: #333;
-        }
-        .info-box li::before {
-            content: "▸ ";
-            color: #2196f3;
-            font-weight: bold;
+            margin-bottom: 8px;
+            opacity: 0.9;
         }
     </style>
 </head>
 <body>
     <div class="navbar">
-        <span style="color: white; font-weight: 600;">🔺 Clasificación de Triángulos</span>
-        <a href="dashboard.php">← Volver al Dashboard</a>
+        <span>🔺 Clasificación de Triángulos</span>
+        <a href="dashboard.php">Volver</a>
     </div>
 
     <div class="container">
-        <div class="header">
-            <h1>Clasificador de Triángulos</h1>
-            <p>Ingresa las medidas de los tres lados del triángulo</p>
-        </div>
+        <h1>Clasificador de Triángulos</h1>
+        <p>Ingresa las medidas de los tres lados para identificar su tipo</p>
 
-        <div class="card">
-            <?php if ($error): ?>
-                <div class="error">⚠️ <?php echo htmlspecialchars($error); ?></div>
-            <?php endif; ?>
+        <?php if ($error): ?>
+            <div class="error">⚠️ <?php echo htmlspecialchars($error); ?></div>
+        <?php endif; ?>
 
-            <form method="POST">
-                <div class="form-group">
-                    <label for="lado1">Lado 1:</label>
-                    <input type="number" step="0.01" id="lado1" name="lado1" 
-                           value="<?php echo htmlspecialchars($_POST['lado1'] ?? ''); ?>" 
-                           placeholder="Ej: 5" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="lado2">Lado 2:</label>
-                    <input type="number" step="0.01" id="lado2" name="lado2" 
-                           value="<?php echo htmlspecialchars($_POST['lado2'] ?? ''); ?>" 
-                           placeholder="Ej: 5" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="lado3">Lado 3:</label>
-                    <input type="number" step="0.01" id="lado3" name="lado3" 
-                           value="<?php echo htmlspecialchars($_POST['lado3'] ?? ''); ?>" 
-                           placeholder="Ej: 5" required>
-                </div>
-                
-                <button type="submit">🔍 Clasificar Triángulo</button>
-            </form>
+        <form method="POST">
+            <div class="form-group">
+                <label for="lado1">Lado 1:</label>
+                <input type="number" step="0.01" name="lado1" value="<?php echo htmlspecialchars($_POST['lado1'] ?? ''); ?>" required>
+            </div>
+            <div class="form-group">
+                <label for="lado2">Lado 2:</label>
+                <input type="number" step="0.01" name="lado2" value="<?php echo htmlspecialchars($_POST['lado2'] ?? ''); ?>" required>
+            </div>
+            <div class="form-group">
+                <label for="lado3">Lado 3:</label>
+                <input type="number" step="0.01" name="lado3" value="<?php echo htmlspecialchars($_POST['lado3'] ?? ''); ?>" required>
+            </div>
+            <button type="submit">Clasificar Triángulo</button>
+        </form>
 
-            <?php if ($resultado): ?>
-                <div class="result" style="background: <?php echo $color; ?>; color: white;">
-                    <span class="triangle-icon"><?php echo $icon; ?></span>
-                    <div class="triangle-type">Triángulo <?php echo $tipo; ?></div>
-                    <div class="triangle-description"><?php echo $descripcion; ?></div>
-                    
-                    <div class="measurements">
-                        <div class="measurement-item">
-                            <div class="measurement-label">Lado 1</div>
-                            <div class="measurement-value"><?php echo $lado1; ?></div>
-                        </div>
-                        <div class="measurement-item">
-                            <div class="measurement-label">Lado 2</div>
-                            <div class="measurement-value"><?php echo $lado2; ?></div>
-                        </div>
-                        <div class="measurement-item">
-                            <div class="measurement-label">Lado 3</div>
-                            <div class="measurement-value"><?php echo $lado3; ?></div>
-                        </div>
+        <?php if ($resultado): ?>
+            <div class="result" style="border-top: 5px solid <?php echo $color; ?>;">
+                <div class="triangle-icon" style="color: <?php echo $color; ?>;"><?php echo $icon; ?></div>
+                <div class="triangle-type" style="color: <?php echo $color; ?>;">Triángulo <?php echo $tipo; ?></div>
+                <div class="triangle-description"><?php echo $descripcion; ?></div>
+                <div class="measurements">
+                    <div class="measurement-item">
+                        <div>Lado 1</div>
+                        <div class="measurement-value"><?php echo $lado1; ?></div>
+                    </div>
+                    <div class="measurement-item">
+                        <div>Lado 2</div>
+                        <div class="measurement-value"><?php echo $lado2; ?></div>
+                    </div>
+                    <div class="measurement-item">
+                        <div>Lado 3</div>
+                        <div class="measurement-value"><?php echo $lado3; ?></div>
                     </div>
                 </div>
-            <?php endif; ?>
-
-            <div class="info-box">
-                <h3>ℹ️ Tipos de Triángulos</h3>
-                <ul>
-                    <li><strong>Equilátero:</strong> Los tres lados son iguales (a = b = c)</li>
-                    <li><strong>Isósceles:</strong> Dos lados son iguales (a = b ≠ c)</li>
-                    <li><strong>Escaleno:</strong> Los tres lados son diferentes (a ≠ b ≠ c)</li>
-                </ul>
             </div>
+        <?php endif; ?>
+
+        <div class="info-box">
+            <h3>📘 Tipos de Triángulos</h3>
+            <ul>
+                <li><b>Equilátero:</b> los tres lados son iguales.</li>
+                <li><b>Isósceles:</b> dos lados son iguales.</li>
+                <li><b>Escaleno:</b> los tres lados son diferentes.</li>
+            </ul>
         </div>
     </div>
 </body>
