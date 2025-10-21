@@ -193,7 +193,7 @@ if (!isset($_SESSION['usuario'])) {
 
     <div class="container">
         <div class="welcome">
-            <h2>¡Bienvenido, <?php echo htmlspecialchars($_SESSION['usuario']); ?>! 👋</h2>
+            <h2>¡Bienvenido, <?php echo htmlspecialchars($_SESSION['usuario']); ?>! Alexandra</h2>
             <p>Has iniciado sesión correctamente. Explora las secciones del panel para continuar.</p>
         </div>
 
